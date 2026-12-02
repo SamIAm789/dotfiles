@@ -7,6 +7,7 @@
     imports = with inputs.self.modules.nixos; [
       autoupdate
       base
+      hermes-ssh-access
       known-hosts
       microvm-host
       network
