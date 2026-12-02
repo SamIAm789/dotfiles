@@ -21,7 +21,7 @@
         plugins = [
         "github.com/caddy-dns/duckdns@v0.5.0"
         ];
-        hash = "sha256-jSavcX0BjQRJZr8bJGy/mMPfLYYwlX+PeWc1IAzAZMM=";
+        hash = "sha256-tS66LPR6tEdf97nBlvKliPln+xOACkr3P2Lxr9qxKdw=";
       };
 
       openFirewall = true;
