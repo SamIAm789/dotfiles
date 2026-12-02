@@ -9,6 +9,7 @@
 
     imports = with inputs.self.modules.nixos; [
       caddy
+      caddy-hash-update
       disko
       deploy-rs-source
       jellyfin

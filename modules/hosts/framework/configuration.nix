@@ -18,6 +18,7 @@
       framework-hardware
       laptop
       sam
+      tpm
       esphome
     ];
 
