@@ -9,7 +9,7 @@
     ...
   }:
   {
-    sops.secrets."hermes-ssh-key" = {
+    sops.secrets."hermes-host-ssh-key" = {
       sopsFile = "${self}/secrets/hermes.yaml";
     };
 
@@ -21,7 +21,7 @@
       "d /run/hermes-identity 0700 root root -"
     ];
 
-    systemd.services.hermes-ssh-key = {
+    systemd.services.hermes-host-ssh-key = {
       wantedBy = [ "multi-user.target" ];
       after = [ "sops-install-secrets.service" ];
       requires = [ "sops-install-secrets.service" ];
@@ -31,8 +31,8 @@
       script = ''
         install -d -m 0700 /run/hermes-identity
         install -m 0400 \
-          /run/secrets/hermes-ssh-key \
-          /run/hermes-identity/hermes-ssh-key
+          /run/secrets/hermes-host-ssh-key \
+          /run/hermes-identity/hermes-host-ssh-key
       '';
     };
   };

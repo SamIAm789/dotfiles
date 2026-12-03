@@ -55,7 +55,7 @@
     };
 
     sops.age.sshKeyPaths = lib.mkForce [
-      "/run/hermes-identity/hermes-ssh-key"
+      "/run/hermes-identity/hermes-host-ssh-key"
     ];
 
     system.stateVersion = "26.05";
