@@ -16,7 +16,7 @@
     };
 
     programs.ssh.extraConfig = ''
-      Match User sam Host github.com
+      Match localuser sam host github.com
         IdentityFile ${config.sops.secrets.github-personal-key.path}
         IdentitiesOnly yes
     '';
