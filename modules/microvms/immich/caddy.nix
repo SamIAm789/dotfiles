@@ -7,7 +7,7 @@
   {
 
     services.caddy.virtualHosts."immich.${config.constants.domain}".extraConfig =       ''
-      reverse_proxy 127.0.0.1:2284
+      reverse_proxy 100.100.0.7:2284
     '';
   };
 }
