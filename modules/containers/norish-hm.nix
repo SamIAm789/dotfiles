@@ -16,6 +16,10 @@
       imports = [ inputs.quadlet-nix.homeManagerModules.quadlet ];
 
       virtualisation.quadlet = {
+        autoUpdate = {
+          enable = true;
+          calendar = "*-*-* 04:00:00";
+        };
         pods.norish = {
           autoStart = true;
           podConfig = {
