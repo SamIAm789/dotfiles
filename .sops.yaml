@@ -11,6 +11,7 @@ keys:
     - &host_thinkpad age19rnfkm92axavs9c98qryne6r9jpplv5khvdvkakflau6z72pxgaq7yk06p
     - &host_oracle age1m2v6zphz5jl5mt4lke53ak0shzv8n9z0ap47jxl0nmw24rl854uq4rt60y
     - &host_macbook age18nyz2cenaqt8cvqgynhedaudxuzstatpw9q40uh77tzyf8dna56s03tly9
+    - &host_delltab age1z7r3t9akvmc6j4kpg6dtp4v98yfr3taauvayjvttxa57v5wlns4q3zncyn
   microvms:
     - &microvm_hermes  age16wn9de6cg4tz5x0a3sh6q5jzwwmupal4khvfrw7wm4m8ge6kxa5q6ramp6
 
@@ -34,3 +35,4 @@ creation_rules:
           - *host_thinkpad
           - *host_oracle
           - *host_macbook
+          - *host_delltab
