@@ -24,84 +24,84 @@
   #  gnomeExtensions.gsconnect
   #];
 
-  programs.kdeconnect = {
-    enable = true;
-    package = pkgs.gnomeExtensions.gsconnect;
-  };
+    programs.kdeconnect = {
+      enable = true;
+      package = pkgs.gnomeExtensions.gsconnect;
+    };
 
-  services.flatpak.enable = true;
+    services.flatpak.enable = true;
 
-  #systemd.services.flatpak-repo = {
-  #  wantedBy = [ "multi-user.target" ];
-  #  path = [ pkgs.flatpak ];
-  #  script = ''
-  #    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-  #  '';
-  #};
+    #systemd.services.flatpak-repo = {
+    #  wantedBy = [ "multi-user.target" ];
+    #  path = [ pkgs.flatpak ];
+    #  script = ''
+    #    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+    #  '';
+    #};
 
-  programs.firefox.enable = true;
+    programs.firefox.enable = true;
 
     programs.dconf.enable = true;
 
-  home-manager.users.sam = {
+    home-manager.users.sam = {
 
-    imports = [
-    #  inputs.nix-flatpak.homeManagerModules.nix-flatpak
-    ];
-
-    services.flatpak.packages = [
-      "com.belmoussaoui.Authenticator"
-      "com.github.tchx84.Flatseal"
+      imports = [
+      #  inputs.nix-flatpak.homeManagerModules.nix-flatpak
       ];
 
-    home.packages = with pkgs; [
-      gnome-tweaks
-      gnomeExtensions.dash-to-dock
-      gnomeExtensions.gsconnect
-       gnomeExtensions.wallpaper-slideshow
-      kitty
-    ];
+      services.flatpak.packages = [
+        "com.belmoussaoui.Authenticator"
+        "com.github.tchx84.Flatseal"
+      ];
 
-    dconf = {
+      home.packages = with pkgs; [
+        gnome-tweaks
+        gnomeExtensions.dash-to-dock
+        gnomeExtensions.gsconnect
+         gnomeExtensions.wallpaper-slideshow
+        kitty
+      ];
 
-      enable = true;
+      dconf = {
 
-      settings = {
-        "org/gnome/desktop/interface" = { color-scheme = "prefer-dark"; };
+        enable = true;
 
-        "org/gnome/desktop/peripherals/touchpad" = { natural-scroll = false; };
+        settings = {
+          "org/gnome/desktop/interface" = { color-scheme = "prefer-dark"; };
 
-        "org/gnome/shell/extensions/dash-to-dock" = {
-          multi-monitor = true;
-          #transparency-mode = "'DYNAMIC'";
-          backgroun-opacity = "0.35";
-        };
+          "org/gnome/desktop/peripherals/touchpad" = { natural-scroll = false; };
 
-        "org/gnome/shell" = {
-          favorite-apps = [
-            "org.gnome.Nautilus.desktop"
-            "org.gnome.Ptyxis.desktop"
-            "org.gnome.TextEditor.desktop"
-            "firefox.desktop"
-            "spotify.desktop"
-            "joplin.desktop"
-            "writer.desktop"
-            "calc.desktop"
-            "zotero.desktop"
-            "com.bellmoussaoui.Authenticator.desktop"
+          "org/gnome/shell/extensions/dash-to-dock" = {
+            multi-monitor = true;
+            #transparency-mode = "'DYNAMIC'";
+            backgroun-opacity = "0.35";
+          };
+
+          "org/gnome/shell" = {
+            favorite-apps = [
+              "org.gnome.Nautilus.desktop"
+              "org.gnome.Ptyxis.desktop"
+              "org.gnome.TextEditor.desktop"
+              "firefox.desktop"
+              "spotify.desktop"
+              "joplin.desktop"
+              "writer.desktop"
+              "calc.desktop"
+              "zotero.desktop"
+              "com.bellmoussaoui.Authenticator.desktop"
             ];
           };
 
-        "org/gnome/shell" = {
-          enabled-extensions = with pkgs.gnomeExtensions; [
-            blur-my-shell.extensionUuid
-            dash-to-dock.extensionUuid
-            gsconnect.extensionUuid
-            wallpaper-slideshow.extensionUuid
-          ];
+          "org/gnome/shell" = {
+            enabled-extensions = with pkgs.gnomeExtensions; [
+              blur-my-shell.extensionUuid
+              dash-to-dock.extensionUuid
+              gsconnect.extensionUuid
+              wallpaper-slideshow.extensionUuid
+            ];
+          };
         };
       };
     };
   };
- };
 }
