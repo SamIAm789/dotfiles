@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.hardware-delltab =
+  flake.modules.nixos.delltab-hardware =
 
 { config, lib, pkgs, modulesPath, ... }:
 
