@@ -29,16 +29,6 @@
       package = pkgs.gnomeExtensions.gsconnect;
     };
 
-    services.flatpak.enable = true;
-
-    #systemd.services.flatpak-repo = {
-    #  wantedBy = [ "multi-user.target" ];
-    #  path = [ pkgs.flatpak ];
-    #  script = ''
-    #    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-    #  '';
-    #};
-
     programs.firefox.enable = true;
 
     programs.dconf.enable = true;
@@ -47,11 +37,6 @@
 
       imports = [
       #  inputs.nix-flatpak.homeManagerModules.nix-flatpak
-      ];
-
-      services.flatpak.packages = [
-        "com.belmoussaoui.Authenticator"
-        "com.github.tchx84.Flatseal"
       ];
 
       home.packages = with pkgs; [
@@ -80,15 +65,13 @@
           "org/gnome/shell" = {
             favorite-apps = [
               "org.gnome.Nautilus.desktop"
-              "org.gnome.Ptyxis.desktop"
               "org.gnome.TextEditor.desktop"
               "firefox.desktop"
               "spotify.desktop"
               "joplin.desktop"
               "writer.desktop"
               "calc.desktop"
-              "zotero.desktop"
-              "com.bellmoussaoui.Authenticator.desktop"
+              "authenticator.desktop"
             ];
           };
 

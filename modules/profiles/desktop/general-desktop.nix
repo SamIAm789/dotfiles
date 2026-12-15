@@ -23,10 +23,10 @@
     ];
 
     environment.systemPackages = with pkgs; [
+      authenticator
       hunspell
       hunspellDicts.en-gb-large
       libreoffice-stable
-      micro
     ];
 
     home-manager.sharedModules = with inputs.self.modules.homeManager; [
