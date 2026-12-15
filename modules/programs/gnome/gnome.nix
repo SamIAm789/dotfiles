@@ -6,8 +6,6 @@
   }:
   {
 
-{ pkgs, lib, config, inputs, home-manager, nix-flatpak, ... }: {
-
     services.displayManager.gdm.enable = true;
     services.desktopManager.gnome.enable = true;
 
@@ -48,7 +46,7 @@
   home-manager.users.sam = {
 
     imports = [
-      inputs.nix-flatpak.homeManagerModules.nix-flatpak
+    #  inputs.nix-flatpak.homeManagerModules.nix-flatpak
     ];
 
     services.flatpak.packages = [
