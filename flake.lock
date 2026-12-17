@@ -174,11 +174,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797386191,
-        "narHash": "sha256-EoeHMh3PXwGpM6YTSJgF8bWzvV1j4rASK6mvBCQqJgI=",
+        "lastModified": 1797473403,
+        "narHash": "sha256-8VUDNXomQJ4GCjC/16KFfQFjA0V4EiZ+/zcIrhF0geg=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "5bf79414f65d87840770e81f385901bfabe701e8",
+        "rev": "22370eea095457ed567f1603a78ee8c42b766b64",
         "type": "github"
       },
       "original": {
@@ -215,11 +215,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797372053,
-        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -305,11 +305,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1797354421,
-        "narHash": "sha256-w3o4KSeT4uP8dVHDkxVc/wa/rzZNEmmMq28AONVdXZw=",
+        "lastModified": 1797439612,
+        "narHash": "sha256-RrRrzTmJosrZvZkTzmwww+YCD/XIBwDBli2ZIInxVVM=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "f076bd91896d0b268d671c9160e5c2ca9a34c09c",
+        "rev": "67d56b3587535fb5b83f1c72a9c5652b314954bf",
         "type": "github"
       },
       "original": {
@@ -664,11 +664,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797256537,
-        "narHash": "sha256-Cgxxxm9EB9jTt3/FJOT5jAc2Dqi0uwKp9qDfQN5aQyA=",
-        "rev": "898d20eb25585b8c1943adfe41b3da52a14f4575",
+        "lastModified": 1797314405,
+        "narHash": "sha256-rrESBejJ76eo7ISTjkVgk3qG+mdCPpFF0JBjiuhNygU=",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1142587.898d20eb2558/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1143038.082643466abd/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
