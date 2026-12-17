@@ -94,19 +94,6 @@
                       summary: "CPU utilisation high"
                       description: "{{ $labels.instance }} CPU utilisation has exceeded 90% for 10 minutes."
 
-                  - alert: AvailableMemoryLow
-                    expr: |
-                      100 *
-                      node_memory_MemAvailable_bytes
-                      /
-                      node_memory_MemTotal_bytes < 10
-                    for: 10m
-                    labels:
-                      severity: warning
-                    annotations:
-                      summary: "Available memory low"
-                      description: "{{ $labels.instance }} has less than 10% memory available."
-
                   - alert: NodeExporterDown
                     expr: up{job="node", instance!="100.100.0.52:9101"} == 0
                     for: 2m
