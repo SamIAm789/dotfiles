@@ -9,7 +9,7 @@
     ...
   }:
   {
-    networking.firewall.allowedTCPPorts = [ 7000 ];
+    #networking.firewall.allowedTCPPorts = [ 7000 ];
 
     home-manager.users.sam = { pkgs, config, ... }: {
 
@@ -24,7 +24,7 @@
           autoStart = true;
           podConfig = {
             name = "norish";
-            publishPorts = ["7000:3000" ];
+            publishPorts = [ "127.0.0.1:7000:3000" ];
           };
         };
         containers = {
@@ -44,7 +44,7 @@
               image = "docker.io/norishapp/norish:latest";
               pod = "norish.pod";
               environments = {
-                AUTH_URL =  "http://100.100.0.10:7000";
+                AUTH_URL =  "https://norish.pertaka.duckdns.org";
                 DATABASE_URL = "postgres://postgres:norish@localhost:5432/norish";
                 MASTER_KEY = "EUpSSTvMSV9lj8ISvAbQBh6WCv6XjhBUQfGimLz8jog=";
                 CHROME_WS_ENDPOINT = "ws://127.0.0.1:3001";
