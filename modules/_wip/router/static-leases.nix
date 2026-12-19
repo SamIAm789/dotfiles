@@ -17,10 +17,6 @@
     "02:31:63:03:c1:ae, 10.25.0.34, immich, infinite"
     "10:5a:17:3d:5a:6c, 10.25.0.40, pool-heater, infinite"
     "ec:b5:fa:2e:dc:b2, 10.25.0.41, hue-hub, infinite"
-    
-      "aa:bb:cc:dd:ee:ff,10.25.0.10,server,infinite"
-    "11:22:33:44:55:66,10.25.0.11,nas,24h"
-    "de:ad:be:ef:00:01,10.25.0.20,printer"
   ];
   };
 }
