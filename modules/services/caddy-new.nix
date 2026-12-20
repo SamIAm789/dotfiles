@@ -10,9 +10,6 @@
     pkgs,
     ...
   }:
-  let
-    domain = "pertaka.duckdns.org";
-  in
   {
     services.caddy = {
       enable = true;
@@ -31,10 +28,10 @@
           dns duckdns {env.DUCKDNS_API_TOKEN}
         }
 
-        @ha host ha.${domain}
+        @ha host ha.${config.constants domain}
         reverse_proxy @ha 10.25.0.31:8123
 
-        @twcmanager host twcmanager.${domain}
+        @twcmanager host twcmanager.${config.constants.domain}
         reverse_proxy @twcmanager 10.25.0.221:8080
       '';
     };
