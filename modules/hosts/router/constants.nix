@@ -1,7 +1,8 @@
-flake.modules.nixos.router =
-  { 
+{
+  flake.modules.nixos.router =
+  {
     lib,
-    ... 
+    ...
   }:
   let
     lanNet = "10.25.0";
@@ -25,3 +26,4 @@ flake.modules.nixos.router =
       })
       defaults;
   };
+}

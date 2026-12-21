@@ -2,6 +2,7 @@
   flake.modules.nixos.router =
   {
     config,
+    lib,
     ...
   }:
   let
