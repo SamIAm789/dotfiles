@@ -10,10 +10,6 @@
       cake
       crowd-sec
       dnsmasq
-      firewall
-      nat
-      networkd
-      routing
       unbound
     ];
 
