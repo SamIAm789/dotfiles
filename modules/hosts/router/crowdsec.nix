@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.router = {
+  flake.modules.nixos.crowdsec = {
 
     services.crowdsec = {
       enable = true;
