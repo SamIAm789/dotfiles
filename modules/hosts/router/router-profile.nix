@@ -6,7 +6,7 @@
 {
   flake.modules.nixos.router = {
 
-    imports = with inputs.self.modules.nixos; =
+    imports = with inputs.self.modules.nixos;
     [
       cake
       crowd-sec
@@ -15,4 +15,4 @@
     ];
 
   };
-}    
+}
