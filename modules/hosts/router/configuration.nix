@@ -19,6 +19,7 @@
       preservation
       quadlet
       sanoid
+      router-profile
       zfs
     ];
 
