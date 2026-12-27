@@ -9,8 +9,9 @@
     imports = with inputs.self.modules.nixos;
     [
       cake
-      crowd-sec
+      crowdsec
       dnsmasq
+      router-firewall
       unbound
     ];
 

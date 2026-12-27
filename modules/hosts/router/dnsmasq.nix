@@ -14,9 +14,9 @@
       resolveLocalQueries = true;
 
       settings = {
-        interface = [ cfg.lanIF "lo" ];
+        interface = [ cfg.lanInterface "lo" ];
         bind-interfaces = true;
-        except-interface = [ cfg.wanIF ];
+        except-interface = [ cfg.wanInterface ];
 
         # DHCP
         dhcp-authoritative = true;

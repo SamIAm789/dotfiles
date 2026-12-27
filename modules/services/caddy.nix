@@ -23,12 +23,12 @@
 
       openFirewall = true;
 
-      virtualHosts."*.${domain}".extraConfig = ''
+      virtualHosts."*.${config.constants.domain}".extraConfig = ''
         tls {
           dns duckdns {env.DUCKDNS_API_TOKEN}
         }
 
-        @ha host ha.${config.constants domain}
+        @ha host ha.${config.constants.domain}
         reverse_proxy @ha 10.25.0.31:8123
 
         @twcmanager host twcmanager.${config.constants.domain}

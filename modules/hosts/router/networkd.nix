@@ -2,7 +2,7 @@
   flake.modules.nixos.router-profile = {
     systemd.network = {
       enable = true;
-      wait-online.anyinterface = true;
+      wait-online.anyInterface = true;
       networks = {
         "10-wan" = {
           matchConfig.Name = "wan";

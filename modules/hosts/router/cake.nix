@@ -1,44 +1,63 @@
+
 {
-  flake.modules.nixos.cake =
-  {
+  flake.modules.nixos.cake = {
     config,
+    pkgs,
     ...
   }:
-  let
-  # Upload / download in kbit/s (leave a little headroom)
-  # Example: 100/20 Mbps → 95000 / 19000
-    download  = 95000;
-    upload    = 19000;
+    let
+      # Bandwidth in kbit/s, with headroom
+      download = 95000;
+      upload = 19000;
 
-    cfg = config.router;
-  in
-  {
-  # Enable CAKE on the WAN interface
-    networking.interfaces.${cfg.wanIF}.cake = {
-      enable = true;
+      cfg = config.router;
+      wan = cfg.wanInterface;
+    in
+    {
+      boot.kernelModules = [
+        "sch_cake"
+        "ifb"
+      ];
 
-      # Bandwidth limits (kbit/s)
-      bandwidth = {
-        download = download;
-        upload   = upload;
+      systemd.services.cake-wan = {
+        description = "Configure CAKE traffic shaping on WAN";
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        wantedBy = [ "multi-user.target" ];
+
+        path = [ pkgs.iproute2 ];
+
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+
+        script = ''
+          # Upload shaping directly on WAN egress
+          tc qdisc replace dev ${wan} root cake \
+            bandwidth ${toString upload}kbit \
+            overhead 18 \
+            nat \
+            triple-isolate \
+            ack-filter-aggressive
+
+          # Create and enable IFB for download shaping
+          ip link add ifb-wan type ifb 2>/dev/null || true
+          ip link set dev ifb-wan up
+
+          # Redirect WAN ingress traffic to IFB
+          tc qdisc replace dev ${wan} handle ffff: ingress
+          tc filter replace dev ${wan} parent ffff: protocol all \
+            u32 match u32 0 0 \
+            action mirred egress redirect dev ifb-wan
+
+          # Shape download traffic
+          tc qdisc replace dev ifb-wan root cake \
+            bandwidth ${toString download}kbit \
+            overhead 18 \
+            nat \
+            triple-isolate
+        '';
       };
-
-      # Good defaults for most home connections
-      # (docsis / ethernet / pppoe-ptm / etc. – change if needed)
-      overhead = 18; # typical for DOCSIS / Ethernet
-      # mpu = 64;  # optional
-      # atm = true;   # only if you still have ATM (rare)
-
-      # Flow isolation + fairness
-      flowmode = "triple-isolate"; # or "src-host", "dst-host", "flows"
-      nat = true;  # important when the router does NAT
-
-      # AQM / latency
-      ack-filter = "aggressive";   # or "filter" / "none"
-      # wash = true;   # clear DSCP if you want
     };
-
-    # Make sure the sch_cake module is available
-    boot.kernelModules = [ "sch_cake" ];
-  };
 }
