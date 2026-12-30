@@ -10,7 +10,7 @@
       wait-online.anyInterface = true;
       networks = {
         "10-wan" = {
-          matchConfig.Name = "${config.router.wanInterface}";
+          matchConfig.Name = config.router.wanInterface;
           networkConfig = {
             DHCP = "ipv4";
             DNSoverTLS = true;
