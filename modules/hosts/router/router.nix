@@ -11,7 +11,6 @@
   {
     networking = {
       useDHCP = false;
-      interfaces.${cfg.wanInterface}.useDHCP = true;
       networkmanager.enable = lib.mkForce false;
     };
 
