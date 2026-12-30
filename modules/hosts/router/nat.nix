@@ -10,8 +10,8 @@
   {
     networking.nat = {
       enable = true;
-      externalInterface = cfg.wanIF;
-      internalInterfaces = [ cfg.lanIF ];
+      externalInterface = cfg.wanInterface;
+      internalInterfaces = [ cfg.lanInterface ];
     };
   };
 }
