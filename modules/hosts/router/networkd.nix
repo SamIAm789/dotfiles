@@ -1,11 +1,16 @@
 {
-  flake.modules.nixos.router-profile = {
+  flake.modules.nixos.router-profile =
+  {
+    config,
+    ...
+  }:
+  {
     systemd.network = {
       enable = true;
       wait-online.anyInterface = true;
       networks = {
         "10-wan" = {
-          matchConfig.Name = "wan";
+          matchConfig.Name = "${config.router.wanInterface}";
           networkConfig = {
             DHCP = "ipv4";
             DNSoverTLS = true;
