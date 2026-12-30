@@ -37,7 +37,7 @@
       checkReversePath = "loose";
       filterForward = true;
 
-      trustedInterfaces = [ cfg.lanIF ];
+      trustedInterfaces = [ cfg.lanInterface ];
 
       extraForwardRules = ''
         iifname "${cfg.lanInterface}" oifname "${cfg.wanInterface}" accept
