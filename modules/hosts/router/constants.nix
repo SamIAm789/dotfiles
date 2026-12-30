@@ -8,7 +8,7 @@
     lanNet = "10.25.0";
 
     defaults = {
-      wanInterface = "eth0";
+      wanInterface = "enp1s0";
       lanInterface = "br-lan";
       inherit lanNet;
       routerIP = "${lanNet}.1";
