@@ -50,7 +50,13 @@
 
     systemd.services.flake-update = {
       description = "Uopdate and push dotfiles flake.lock";
-      path = [ pkgs.git pkgs.nix pkgs.openssh pkgs.coreutils ];
+      path = with pkgs; [ 
+        git
+        nix
+        openssh
+        coreutils 
+        util-linux
+      ];
       serviceConfig = {
         Type = "oneshot";
         User = deployUser;
@@ -63,6 +69,9 @@
 
       script = ''
         set -euo pipefail
+
+        exec 9>/var/lib/.deploy/.dotfiles.lock
+        flock 9
 
         cd ${repoPath}
 
