@@ -70,7 +70,7 @@
       script = ''
         set -euo pipefail
 
-        exec 9>/var/lib/.deploy/.dotfiles.lock
+        exec 9>/var/lib/deploy/.dotfiles.lock
         flock 9
 
         cd ${repoPath}
