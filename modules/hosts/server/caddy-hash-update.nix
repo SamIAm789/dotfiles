@@ -9,7 +9,7 @@
     deployUser = "deploy";
     deployHome = "/var/lib/deploy";
     repoPath = "${deployHome}/dotfiles";
-    caddyFile = "modules/services/caddy-new.nix";
+    caddyFile = "modules/services/caddy.nix";
     target = ".#nixosConfigurations.server.config.services.caddy.package";
   in
   {
